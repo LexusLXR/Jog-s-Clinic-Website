@@ -1,0 +1,94 @@
+.doctors-preview {
+  padding: clamp(60px, 7vw, 100px) max(6%, calc((100% - 1200px) / 2));
+  background: #f8fcfa;
+}
+
+.doctors-heading { text-align: center; margin-bottom: 45px; }
+.doctors-heading > span { color: #168e7b; font-size: 14px; font-weight: 700; letter-spacing: 2px; }
+.doctors-heading h2 { color: #102b32; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; margin: 15px 0; }
+.doctors-heading h2 span { color: #168e7b; }
+.doctors-heading p { color: #64748b; font-size: clamp(15px, 1.3vw, 17px); margin: 0; }
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 30px);
+  max-width: 1100px;
+  margin: auto;
+}
+
+.doctor-card {
+  position: relative;
+  height: clamp(400px, 45vw, 560px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #dcece7;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 12px 35px rgba(20, 80, 70, 0.10);
+}
+.doctor-card:focus-visible { outline: 3px solid #168e7b; outline-offset: 3px; }
+
+.doctor-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: saturate(65%) brightness(0.92);
+  transition: filter 0.6s ease, transform 0.7s ease;
+}
+.doctor-card:hover .doctor-photo,
+.doctor-card:focus .doctor-photo,
+.doctor-card:focus-within .doctor-photo {
+  filter: saturate(100%) brightness(1);
+  transform: scale(1.04);
+}
+
+.doctor-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 35px;
+  background: linear-gradient(to top, rgba(7,35,32,0.95), rgba(7,35,32,0.45) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.doctor-card:hover .doctor-overlay,
+.doctor-card:focus .doctor-overlay,
+.doctor-card:focus-within .doctor-overlay { opacity: 1; }
+
+.doctor-info { color: white; width: 100%; transform: translateY(20px); transition: transform 0.5s ease; }
+.doctor-card:hover .doctor-info,
+.doctor-card:focus .doctor-info,
+.doctor-card:focus-within .doctor-info { transform: translateY(0); }
+
+.doctor-role { color: #8de1c9; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+.doctor-info h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 10px 0 20px; }
+
+.doctor-details { display: grid; gap: 12px; }
+.doctor-details p { font-size: 14px; color: #e1efeb; line-height: 1.5; margin: 0; }
+.doctor-details strong { display: block; color: #8de1c9; margin-bottom: 3px; }
+
+.doctor-name { position: absolute; bottom: 25px; left: 30px; color: white; transition: opacity 0.3s ease; text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+.doctor-name h3 { font-size: 24px; margin: 0 0 5px; }
+.doctor-name span { font-size: 13px; }
+.doctor-card:hover .doctor-name,
+.doctor-card:focus .doctor-name { opacity: 0; }
+
+/* Touch screens (phones/tablets) have no hover, so always show the name */
+@media (hover: none) {
+  .doctor-overlay { opacity: 1; }
+  .doctor-info { transform: none; }
+  .doctor-photo { filter: none; }
+}
+
+@media (max-width: 768px) {
+  .doctors-heading { margin-bottom: 32px; }
+  .doctor-overlay { padding: 20px; }
+}
+
+@media (max-width: 600px) {
+  .doctors-grid { grid-template-columns: 1fr; max-width: 480px; }
+  .doctor-card { height: min(480px, 120vw); }
+}
