@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
@@ -12,6 +11,7 @@ import Footer from "./components/Footer";
 
 import BookingPage from "./pages/BookingPage";
 import ServicesPage from "./pages/ServicesPage";
+import ThankYouPage from "./pages/ThankYouPage";
 
 function HomePage() {
   return (
@@ -37,10 +37,13 @@ function App() {
           path="/book-appointment"
           element={<BookingPage />}
         />
-
         <Route
           path="/services"
           element={<ServicesPage />}
+        />
+        <Route
+          path="/thank-you"
+          element={<ThankYouPage />}
         />
       </Routes>
     </BrowserRouter>

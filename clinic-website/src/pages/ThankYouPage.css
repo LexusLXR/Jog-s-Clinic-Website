@@ -1,0 +1,194 @@
+.thankyou-page {
+  min-height: 100vh;
+  background: #f4f9f7;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.thankyou-card {
+  width: 100%;
+  max-width: 640px;
+  background: #ffffff;
+  padding: 52px 44px;
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(23, 61, 59, 0.07);
+  text-align: center;
+}
+
+.thankyou-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #e8f6f1;
+  border: 2px solid #b9e2d4;
+  color: #168c76;
+  font-size: 38px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thankyou-label {
+  color: #168c76;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.thankyou-card h1 {
+  color: #173d3b;
+  font-size: 36px;
+  margin: 12px 0 14px;
+}
+
+.thankyou-message {
+  color: #5d746f;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.thankyou-summary {
+  margin: 30px 0 22px;
+  padding: 8px 22px;
+  border: 1px solid #dce8e4;
+  border-radius: 12px;
+  background: #fbfdfc;
+  text-align: left;
+}
+
+.thankyou-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e6efec;
+}
+
+.thankyou-summary-row:last-child {
+  border-bottom: none;
+}
+
+.thankyou-summary-row span {
+  color: #718580;
+  font-size: 14px;
+}
+
+.thankyou-summary-row strong {
+  color: #173d3b;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.thankyou-note {
+  color: #81928e;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.thankyou-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.thankyou-btn {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.thankyou-btn:hover {
+  transform: translateY(-2px);
+}
+
+.thankyou-btn.primary {
+  background: #168c76;
+  color: #ffffff;
+}
+
+.thankyou-btn.primary:hover {
+  background: #116f60;
+}
+
+.thankyou-btn.secondary {
+  background: #ffffff;
+  color: #168c76;
+  border: 1px solid #168c76;
+}
+
+.thankyou-btn.secondary:hover {
+  background: #e8f6f1;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .thankyou-page {
+    padding: 45px 18px;
+  }
+
+  .thankyou-card {
+    padding: 42px 30px;
+  }
+
+  .thankyou-card h1 {
+    font-size: 30px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .thankyou-page {
+    padding: 35px 14px;
+    align-items: flex-start;
+  }
+
+  .thankyou-card {
+    padding: 32px 20px;
+    border-radius: 14px;
+  }
+
+  .thankyou-card h1 {
+    font-size: 26px;
+  }
+
+  .thankyou-message {
+    font-size: 14px;
+  }
+
+  .thankyou-summary {
+    padding: 4px 16px;
+  }
+
+  .thankyou-summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .thankyou-summary-row strong {
+    text-align: left;
+  }
+
+  .thankyou-actions {
+    flex-direction: column;
+  }
+
+  .thankyou-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

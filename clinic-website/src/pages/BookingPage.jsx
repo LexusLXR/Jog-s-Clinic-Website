@@ -1,11 +1,81 @@
-
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./BookingPage.css";
 
+function todayInClinicTimezone() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const get = (type) => parts.find((part) => part.type === type).value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
 function BookingPage() {
-  const handleSubmit = (event) => {
+  const navigate = useNavigate();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    alert("Your appointment request has been submitted!");
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      patientName: formData.get("patientName"),
+      attendantName: formData.get("attendantName"),
+      phone: formData.get("phone"),
+      address: formData.get("address"),
+      preferredDate: formData.get("date"),
+      preferredTime: formData.get("time"),
+    };
+
+    setIsSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const response = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setFeedback({
+          type: "error",
+          message:
+            data.message ||
+            "We could not submit your appointment request. Please try again.",
+        });
+        return;
+      }
+
+      navigate("/thank-you", {
+        state: {
+          appointmentId: data.appointmentId,
+          patientName: payload.patientName,
+          preferredDate: payload.preferredDate,
+          preferredTime: payload.preferredTime,
+        },
+      });
+      
+    } catch (error) {
+      console.error("Appointment submission failed:", error);
+      setFeedback({
+        type: "error",
+        message:
+          "Could not reach the server. Please check your connection and try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -79,7 +149,7 @@ function BookingPage() {
                 type="date"
                 id="date"
                 name="date"
-                min={new Date().toISOString().split("T")[0]}
+                min={todayInClinicTimezone()}
                 required
               />
             </div>
@@ -95,9 +165,25 @@ function BookingPage() {
             </div>
           </div>
 
-          <button type="submit" className="booking-submit">
-            Submit Appointment Request
+          <button
+            type="submit"
+            className="booking-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting
+              ? "Submitting..."
+              : "Submit Appointment Request"}
           </button>
+
+          {feedback && (
+            <p
+              className={`booking-feedback ${feedback.type}`}
+              role="status"
+              aria-live="polite"
+            >
+              {feedback.message}
+            </p>
+          )}
 
           <p className="booking-note">
             Your appointment request will be reviewed by our team.
